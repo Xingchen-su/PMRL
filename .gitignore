@@ -1,0 +1,42 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local credentials and editor/system state
+.env
+.env.*
+!.env.example
+.ssh/
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Experiment outputs and checkpoints
+/results/
+/PMRL_results/
+*.pt
+*.pth
+*.ckpt
+periodic_checkpoints/
+*.log
+*.tmp
+*.bak
+
+# Generated SUMO outputs; network, route, and additional XML inputs remain tracked
+**/e1output.xml
+**/e2output.xml
+**/gesa_e1_output.xml
+**/gesa_e2_output.xml
+**/ild.out
+**/tripinfo.xml
+**/tripinfo_*.xml
+**/tripinfo-*.xml
+**/summary_output.xml

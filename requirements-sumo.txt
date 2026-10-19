@@ -1,0 +1,6 @@
+# Versions observed in the established server training environment.
+# The experiment backend is libsumo; its effective simulator version is 1.25.0.
+eclipse-sumo==1.24.0
+libsumo==1.25.0
+traci==1.24.0
+sumolib==1.24.0
