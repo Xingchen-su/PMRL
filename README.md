@@ -6,7 +6,12 @@ PMRL learns traffic signal control policies by explicitly connecting traffic dem
 
 This repository provides the PMRL implementation, five registered SUMO scenarios, and commands for training, ablation studies, direct evaluation on unseen scenarios, and optional warm-start adaptation. Baseline implementations and pretrained checkpoints are not included in this snapshot.
 
-[Installation](#installation) · [Quick start](#quick-start) · [Training](#training) · [Ablations](#ablations) · [Unseen scenarios](#unseen-scenarios) · [Evaluation](#evaluation) · [Metrics](#metrics-and-reporting)
+[Unified execution](#unified-execution-experiments) · [Installation](#installation) · [Quick start](#quick-start) · [Training](#training) · [Ablations](#ablations) · [Unseen scenarios](#unseen-scenarios) · [Evaluation](#evaluation) · [Metrics](#metrics-and-reporting)
+
+## Unified execution experiments
+
+The [unified execution guide](experiments/unified/README.md) covers setup,
+training, and frozen evaluation for PMRL, its ablations, and PMRL-ZS.
 
 ## Method overview
 
@@ -28,7 +33,8 @@ PMRL/
 │   ├── evaluate.py           # Independent evaluation and aggregation
 │   ├── short_train.py        # Warm-start adaptation
 │   ├── ablations/            # Component interventions
-│   └── training/             # Configuration, checkpoints, scenario isolation
+│   ├── training/             # Configuration, checkpoints, scenario isolation
+│   └── unified/              # Unified training, frozen evaluation, and signal audit
 ├── formal_runtime/
 │   ├── env/                  # SUMO backend, scenarios, and phase dispatch
 │   ├── features/             # Traffic observations
@@ -75,7 +81,7 @@ Or on Windows PowerShell:
 
 ```bash
 python -m pip install -r requirements.txt
-python -m pip install -r requirements-sumo.txt
+python -m pip install --no-deps -r requirements-sumo.txt
 ```
 
 The experiment entry points use **libsumo**. The established server training
@@ -85,6 +91,9 @@ environment was checked on 2026-10-19: `libsumo.getVersion()` reports **SUMO
 eclipse-sumo, traci, and sumolib at `1.24.0`. The backend uses the simulator
 embedded in libsumo; a standalone `sumo` executable or `SUMO_HOME` may refer to a
 different installation and does not identify this backend's effective version.
+The SUMO packages are installed separately with `--no-deps` because libsumo
+1.25.0 declares traci >=1.25.0, while the observed environment uses traci
+1.24.0. The import and version checks below verify which modules are available.
 
 The same server environment reports Python `3.8.20`, PyTorch `2.4.1`, and NumPy
 `1.24.4`. This is an observed runtime record, not a complete compatibility matrix
