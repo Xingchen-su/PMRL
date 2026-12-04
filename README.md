@@ -10,16 +10,8 @@ This repository provides the PMRL implementation, five registered SUMO scenarios
 
 ## Unified execution experiments
 
-The revised experiment workflow provides training and frozen evaluation for
-PMRL, its ablations, and PMRL-ZS. Both entry points reuse the existing PMRL
-implementation and apply the same signal execution settings. They check
-requests every 5 seconds, enforce a 15-second minimum green, and use a
-5-second pairwise yellow when a phase change terminates green. Commanded
-phases are held until the next accepted change.
-
-Follow the [unified execution guide](experiments/unified/README.md) to install
-the tested dependencies, run a one-episode check, or start a full experiment.
-The original entry points remain available in the sections below.
+The [unified execution guide](experiments/unified/README.md) covers setup,
+training, and frozen evaluation for PMRL, its ablations, and PMRL-ZS.
 
 ## Method overview
 
